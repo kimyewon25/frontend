@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mischief</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="./assets/images/mischief_blue.png"
+    />
+  </head>
+
+  <body id="container">
+    <!--헤더 : 동아리 로고, 이름, 소개문구-->
+    <header>
+      <div class="header-image">
+        <img
+          src="./assets/images/mischief_blue.png"
+          alt="미스치프 동아리 마크"
+          width="300px"
+          height="300px"
+        />
+      </div>
+
+      <div class="header-contents">
+        <h1 id="header-club-name">Mischief</h1>
+        <p>한국외국어대학교 중앙 해리포터 덕질 동아리</p>
+        <p>
+          For everyone who once dreamed of receiving a Hogwarts admission letter
+          <br />
+          호그와트 입학통지서를 받고싶었던 여러분에게
+        </p>
+      </div>
+
+      <!-- 실시간 시계 및 공지 알림 버튼 -->
+      <div class="header-widgets">
+        <div class="live-clock-box">
+          🕰️ 현재 시각: <span id="live-clock">--:--:--</span>
+        </div>
+        <button type="button" id="announcement-btn" class="magic-btn gold-btn">
+          Show Club Announcement
+        </button>
+      </div>
+    </header>
+
+    <nav class="navi">
+      <a href="#about">About our Club</a>
+      <a href="#activities">Activities &amp; Events</a>
+      <a href="#benefits">Member Benefits</a>
+      <a href="#rules">Rules &amp; Fun Facts</a>
+      <a href="#exchange">Intercollegiate Club Exchange</a>
+      <a href="#organization">Organization</a>
+      <a href="#apply">Membership Application</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <!-- 동아리 공지 알림 배너 -->
+    <div
+      id="club-announcement"
+      class="announcement-banner"
+      style="display: none"
+    ></div>
+
+    <br />
+
+    <main>
+      <!--About our club-->
+      <article id="about">
+        <!-- 배경음악 재생 및 정지 컨트롤 -->
+        <div class="about-audio">
+          <div class="bgm-player-row">
+            <audio id="club-bgm" controls loop>
+              <source
+                src="./assets/mp3/luis_humanoide-the-mischievous-wizard-311524.mp3"
+                type="audio/mpeg"
+              />
+            </audio>
+
+            <div class="bgm-spell-controls">
+              <button
+                type="button"
+                id="bgm-play-btn"
+                class="magic-btn lumos-btn"
+              >
+                BGM ON
+              </button>
+              <button
+                type="button"
+                id="bgm-pause-btn"
+                class="magic-btn lumos-btn"
+              >
+                BGM OFF
+              </button>
+              <span id="bgm-status" class="info-badge">BGM 대기 중</span>
+            </div>
+          </div>
+
+          <div class="mischief-quote">
+            <blockquote id="top-mischief-quote">
+              "I solemnly swear that I am up to no good."
+            </blockquote>
+          </div>
+        </div>
+
+        <br />
+
+        <h2>About our club</h2>
+
+        <!-- 환영 메시지 및 화면 설정 바 -->
+        <div class="magic-panel interactive-toolbar">
+          <div class="welcome-bar">
+            <span id="welcome-message" class="welcome-text">
+              호그와트 입학통지서를 받은 마법사 여러분, 환영합니다!
+            </span>
+            <button type="button" id="welcome-btn" class="magic-btn">
+              환영 메시지 변경
+            </button>
+          </div>
+
+          <div class="appearance-controls">
+            <button type="button" id="theme-toggle-btn" class="magic-btn">
+              🌙 야간 모드 설정
+            </button>
+            <button type="button" id="font-increase-btn" class="magic-btn">
+              글자크기 확대 (A+)
+            </button>
+            <button type="button" id="font-decrease-btn" class="magic-btn">
+              글자크기 축소 (A-)
+            </button>
+            <span id="font-size-display" class="info-badge"
+              >글자 크기: 16px</span
+            >
+            <button type="button" id="toggle-benefits-btn" class="magic-btn">
+              Member Benefits 숨기기
+            </button>
+          </div>
+        </div>
+
+        <!-- 동아리 기본 등록 정보 -->
+        <div class="magic-panel club-object-panel" id="club-info-section">
+          <h3>Mischief Club Overview</h3>
+          <div class="club-properties-grid">
+            <div class="prop-item">
+              <strong>동아리 이름:</strong> <span id="club-prop-name"></span>
+            </div>
+            <div class="prop-item">
+              <strong>분류:</strong> <span id="club-prop-category"></span>
+            </div>
+            <div class="prop-item">
+              <strong>설립 연도:</strong> <span id="club-prop-year"></span>
+            </div>
+            <div class="prop-item">
+              <strong>학회장:</strong> <span id="club-prop-president"></span>
+            </div>
+            <div class="prop-item">
+              <strong>활동 회원 수:</strong>
+              <span id="club-prop-members"></span>
+            </div>
+            <div class="prop-item">
+              <strong>소속 대학교:</strong>
+              <span id="club-prop-university"></span>
+            </div>
+          </div>
+          <p id="club-method-description" class="club-formatted-summary"></p>
+        </div>
+
+        <div class="club-desc-target">
+          <div>
+            <p>
+              Mischief 동아리는 2018년 창설되어 해리포터 덕질을 바탕으로 각자의
+              재미를 나누며 <br />
+              함께 행복한 대학생활을 보내고 싶은 한국외국어대학교 학생들이 모인
+              동아리입니다. <br />
+              해리포터와 관련된 다양한 활동을 통해 스케일이 커진 덕질이
+              가능하도록 하고, <br />
+              해리포터를 좋아하는 다양한 사람들과의 교류가 활발히 이어지는데
+              주력하고 있으며 <br />
+              앞으로도 끊임없는 발전과 재미의 추구를 이어가고자 합니다. <br />
+            </p>
+          </div>
+
+          <div>
+            <h3>Why Mischief?</h3>
+            <p>
+              호그와트를 다니는 사람들의 발자취를 보여주던 The Marauder’s
+              Map처럼, <br />
+              우리도 해리포터를 좋아하는 사람들이 함께 만들어가는 추억과
+              발자취를 담아내고자 합니다. <br />
+              한국외국어대학교에서 함께 웃고, 즐기고, 덕질했던 순간들을 하나씩
+              모아 <br />
+              우리만의 특별한 지도를 만들어가고자 합니다. <br />
+              그리고 해리포터의 주문인 “Mischief Managed”처럼, <br />
+              때로는 장난스럽고 자유롭게, 누구보다 즐겁게 동아리의 순간들을
+              만들어가자는 의미에서 <br />
+              우리의 이름을 Mischief으로 정했습니다. <br />
+            </p>
+          </div>
+        </div>
+
+        <div class="about-contents">
+          <aside class="about-contents-aside">
+            <img
+              src="https://i.pinimg.com/736x/11/ca/d8/11cad87e8dc8ecdc6c931458e4d74ecb.jpg"
+              alt="호그와트 입학통지서 편지지"
+              width="400px"
+              height="250px"
+            />
+            <div class="aside-content">
+              <p>Dear Hankuk University of Foreign Studies</p>
+
+              <p>Yours Sincerely Hogwarts School of Witchcraft and Wizardry</p>
+            </div>
+          </aside>
+
+          <aside class="about-contents-aside-2" id="rules">
+            <div>
+              <h3>Club Rules &amp; Fun Facts</h3>
+              <ul>
+                <li>
+                  &starf; 다른 회원들을 존중하며 동아리 활동에 참여합니다.
+                </li>
+                <li>
+                  &starf; Mischief 동아리에는 Gryffindor, Slytherin, Hufflepuff,
+                  Ravenclaw 총 네 개의 기숙사만이 존재합니다.
+                </li>
+                <li>&hearts; 동아리 활동에 즐겁게 참여합니다.</li>
+                <li>
+                  &clubs; 2025년에는 슬리데린이 모든 축제에서 우승을 하였습니다.
+                </li>
+                <li>
+                  &clubs; 2026년에 동아리 학회장에게 깜짝 생일 선물로 해리포터
+                  케이크로 서프라이즈를 진행했습니다.
+                </li>
+              </ul>
+            </div>
+          </aside>
+
+          <div class="about-contents-texts">
+            <section>
+              <h3>background</h3>
+              <p>
+                해리포터 원서와 영화를 보면서 자라온 사람들은 한번쯤 이런 상상을
+                해본 적이 있을것입니다.<br />
+                "아, 나한테는 호그와트 입학통지서 안 날아오나..?"<br />
+                이루어질 수 없는 것임을 알면서도, 어느 날 아침 부엉이가 호그와트
+                입학통지서를 <br />
+                부리에 물고 찾아와주길 바라는 그런 상상 말입니다.<br />
+              </p>
+            </section>
+
+            <section>
+              <h3>history</h3>
+              <p>
+                이 동아리는 닿을 수 없었던 어릴 적 행복했던 상상을 현실에서
+                즐기고자 만들어진 대학생 전용 Harry Potter 덕질 동아리
+                입니다.<br />
+                2018년에 신설된 이 동아리는 한 학기도 빠짐없이 활발한 활동을
+                이어오고 있으며,<br />
+                해리포터를 좋아하는 사람들과 함께 모여 영화를 감상하고, 서로
+                이야기를 나누며 우리만의 호그와트를 세워왔습니다.<br />
+                2023년부터는 다른 대학과도 연계하여 해리포터 관련 교류전을
+                펼치는 등 활발한 활동을 이어오고 있습니다.
+              </p>
+            </section>
+
+            <section>
+              <h3>purpose</h3>
+              <p>
+                마법을 직접 배울 수는 없지만, 이 동아리를 통해 마법같은 시간을
+                보내고 추억을 쌓을 수 있을 것입니다.<br />
+                영화 속에서만 가능해보였던 기숙사 배정, 무도회, 트리위저드
+                토너먼트까지.<br />
+                꿈꿔왔던 활동들을 Mischief 동아리에서 경험해보고 싶지 않나요?<br />
+              </p>
+            </section>
+
+            <section class="external">
+              <h4>동아리 관련 외부 자료</h4>
+              <p>
+                <a href="https://www.harrypotter.com/" target="_blank">
+                  Harry Potter official website
+                </a>
+                <br />
+                동아리에서 사용되는 모든 컨셉이나 아이디어는 해리포터 공식
+                사이트를 기반으로 하고 있습니다.
+              </p>
+              <p>
+                <a
+                  href="https://www.coupangplay.com/content/9b26a526-443f-4376-a85f-52037f8e7ffc"
+                  target="_blank"
+                >
+                  Watch Harry Potter
+                </a>
+                <br />
+                동아리 활동에서 보여주는 모든 해리포터 영화 및 영상 시청은 불법
+                다운로드가 아닌 적법한 절차에 따라 진행됩니다.
+              </p>
+            </section>
+
+            <!-- 기숙사 소개 -->
+
+            <div class="house-whole clearfix" id="house-intro">
+              <div class="house">
+                <a href="./assets/images/griffindor.jpg" target="_blank">
+                  <img
+                    src="./assets/images/griffindor.jpg"
+                    alt="griffindor"
+                    width="600"
+                    height="400"
+                  />
+                </a>
+                <div class="desc">Gryffindor</div>
+              </div>
+              <div class="house">
+                <a href="./assets/images/slytherin.jpg" target="_blank">
+                  <img
+                    src="./assets/images/slytherin.jpg"
+                    alt="slytherin"
+                    width="600"
+                    height="400"
+                  />
+                </a>
+                <div class="desc">Slytherin</div>
+              </div>
+              <div class="house">
+                <a href="./assets/images/hufflepuff.jpg" target="_blank">
+                  <img
+                    src="./assets/images/hufflepuff.jpg"
+                    alt="hufflepuff"
+                    width="600"
+                    height="400"
+                  />
+                </a>
+                <div class="desc">Hufflepuff</div>
+              </div>
+              <div class="house">
+                <a href="./assets/images/ravenclaw.jpg" target="_blank">
+                  <img
+                    src="./assets/images/ravenclaw.jpg"
+                    alt="ravenclaw"
+                    width="600"
+                    height="400"
+                  />
+                </a>
+                <div class="desc">Ravenclaw</div>
+              </div>
+            </div>
+            <br />
+
+            <!-- 동아리 관심 분야 -->
+            <section class="magic-panel interests-panel" id="club-interests">
+              <h3>🪄 Unique Club Interests</h3>
+              <p class="panel-subtext">
+                고유 관심 분야 총개수:
+                <strong id="interests-count">0</strong>개 (중복 항목은 자동으로
+                제거됩니다)
+              </p>
+              <ul id="interests-list" class="interest-tag-list"></ul>
+
+              <div class="inline-form-row">
+                <input
+                  type="text"
+                  id="interest-input"
+                  class="magic-input"
+                  placeholder="새로운 관심 분야 입력 (예: 버터맥주 만들기)"
+                  maxlength="30"
+                />
+                <button type="button" id="add-interest-btn" class="magic-btn">
+                  관심 분야 추가
+                </button>
+              </div>
+              <p id="interest-feedback" class="feedback-note"></p>
+            </section>
+          </div>
+        </div>
+      </article>
+
+      <!-- Club Activities & Events -->
+      <article id="activities">
+        <h2>Club Activities &amp; Events</h2>
+
+        <!-- 특별 행사 카운트다운 -->
+        <div class="magic-panel countdown-panel" id="event-countdown-section">
+          <h3>
+            🌟 Upcoming Special Event Countdown: Hogwarts Year-End Christmas
+            Ball
+          </h3>
+          <p class="panel-subtext">
+            Current Date &amp; Time: <span id="current-datetime"></span> | Event
+            Date:
+            <span id="target-event-datetime">December 31, 2026, 20:00:00</span>
+          </p>
+          <div id="countdown-display" class="countdown-digits">Loading...</div>
+        </div>
+
+        <!-- 동아리 활동 검색 및 목록 -->
+        <div class="search-bar-box">
+          <label for="activity-search">
+            <strong>🔍 동아리 활동 검색:</strong>
+          </label>
+          <input
+            type="text"
+            id="activity-search"
+            class="magic-input"
+            placeholder="활동 이름을 영문으로 검색해보세요 (예: Quidditch, Triwizard)"
+          />
+        </div>
+
+        <table border="1" cellspacing="0">
+          <thead>
+            <tr>
+              <th>활동</th>
+              <th>분류</th>
+              <th>설명</th>
+            </tr>
+          </thead>
+          <tbody id="activity-tbody"></tbody>
+        </table>
+        <p
+          id="activity-empty-msg"
+          class="empty-search-msg"
+          style="display: none"
+        ></p>
+
+        <!-- 정기 행사 참가 신청 및 현황 -->
+        <div class="magic-panel participation-panel" id="event-map-section">
+          <h3>🌟 정기 행사별 참가 신청 및 현황 (Event Participation)</h3>
+          <div class="inline-form-row">
+            <label for="event-select"><strong>참가할 행사 선택:</strong></label>
+            <select id="event-select" class="magic-select">
+              <option value="Sorting Ceremony">Sorting Ceremony</option>
+              <option value="Triwizard">Triwizard</option>
+              <option value="Quidditch">Quidditch</option>
+              <option value="Fall Festival">Fall Festival</option>
+            </select>
+            <button type="button" id="register-event-btn" class="magic-btn">
+              Register(참가 신청)
+            </button>
+          </div>
+
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>행사명</th>
+                <th>신청 인원</th>
+              </tr>
+            </thead>
+            <tbody id="event-map-tbody"></tbody>
+          </table>
+
+          <p class="total-participants-text">
+            전체 행사 누적 참가자 총인원:
+            <strong id="total-participants">0</strong>명
+          </p>
+          <p id="event-register-feedback" class="feedback-note"></p>
+        </div>
+
+        <div>
+          <h3>활동 사진 모음</h3>
+          <section>
+            <h4>1. about Pop-up visit</h4>
+            <div>
+              <img
+                src="./assets/images/HP_entrance.jpg"
+                alt="해리포터 팝업 모습"
+                width="220px"
+                height="250px"
+              />
+            </div>
+
+            <div>
+              <img
+                src="./assets/images/dobby.jpg"
+                alt="해리포터 팝업 모습"
+                width="220px"
+                height="250px"
+              />
+            </div>
+          </section>
+
+          <section>
+            <h4>2. about Harry Potter Run</h4>
+            <div>
+              <img
+                src="./assets/images/HP_run.png"
+                alt="해리포터 팝업 모습"
+                width="400px"
+                height="250px"
+              />
+            </div>
+          </section>
+
+          <section>
+            <h4>3. about Harry Potter Video</h4>
+            <video controls autoplay muted loop>
+              <source src="./assets/video/harrypotter.mp4" type="video/mp4" />
+            </video>
+          </section>
+        </div>
+      </article>
+
+      <!-- Member Benefits -->
+      <article id="benefits">
+        <div>
+          <h2>Member Benefits</h2>
+          <div>
+            <p>Mischief 동아리에 가입하면 얻는 혜택은 다음과 같습니다.</p>
+            <ul>
+              <li>
+                <span
+                  >&#129497; 기숙사 배정이 끝난 후 기숙사별 굿즈를 받을 수
+                  있습니다.</span
+                >
+              </li>
+              <li>
+                <span
+                  >&#127942; 정기적으로 진행되는 해리포터 행사 참가 시 참가비가
+                  무료입니다.</span
+                >
+              </li>
+              <li>
+                <span
+                  >&#129668; 굿즈 공동구매 진행을 통해 시세보다 더 저렴한 가격에
+                  구입 가능합니다.</span
+                >
+                <br />
+                <img
+                  src="./assets/images/HP_souvenir.jpg"
+                  alt="해리포터 팝업 모습"
+                  width="220px"
+                  height="250px"
+                />
+              </li>
+              <li>
+                <span
+                  >&#129514; 매달 마지막 주에 진행되는 Magic Potion Party에서
+                  영화 속 물약과 비슷한 칵테일을 파는 바에 함께 갈 수
+                  있습니다.</span
+                >
+                <br />
+                <img
+                  src="./assets/images/HP_bar.jpg"
+                  alt="해리포터 팝업 모습"
+                  width="220px"
+                  height="250px"
+                />
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Intercollegiate Club Exchange -->
+      <article id="exchange">
+        <div>
+          <h2>Intercollegiate Club Exchange</h2>
+          <p>
+            Mischief 는 교내 및 타대학 단체와의 활발한 교류를 이어가고 있습니다.
+            <br />
+            고려대학교의 Firebolt, 연세대의 Hedwig과 연합 행사 및 축제를
+            개최하는 등 <br />
+            국내 대학 소속의 여러 해리포터 세계관을 참조하는 동아리와도 교류를
+            통해 활동 영역을 넓혀가고 있습니다.
+          </p>
+        </div>
+      </article>
+
+      <!-- 조직도 -->
+      <article id="organization">
+        <div>
+          <h2>Organization</h2>
+          <p>Mischief의 운영진 및 부서별 역할을 소개합니다.</p>
+
+          <div class="org-filter-bar">
+            <button
+              type="button"
+              class="magic-btn org-filter-btn active-tab"
+              data-dept="all"
+            >
+              전체 보기 (10명)
+            </button>
+            <button
+              type="button"
+              class="magic-btn org-filter-btn"
+              data-dept="회장단"
+            >
+              회장단 (3명)
+            </button>
+            <button
+              type="button"
+              class="magic-btn org-filter-btn"
+              data-dept="운영부"
+            >
+              운영부 (2명)
+            </button>
+            <button
+              type="button"
+              class="magic-btn org-filter-btn"
+              data-dept="행사기획부"
+            >
+              행사기획부 (3명)
+            </button>
+            <button
+              type="button"
+              class="magic-btn org-filter-btn"
+              data-dept="홍보부"
+            >
+              홍보부 (2명)
+            </button>
+          </div>
+          <p id="org-filter-status" class="org-status-text">
+            현재 표시 중: 전체 부서 (총 10명)
+          </p>
+
+          <section class="org-dept-section" data-dept="회장단">
+            <h3>회장단</h3>
+            <p>동아리 운영을 총괄, 각종 행사 기획 및 각 부서 업무 참여</p>
+
+            <div>
+              <h4>예원K<span>(회장)</span></h4>
+              <p>ELLT학과 25</p>
+            </div>
+
+            <div>
+              <h4>하경<span>(부회장)</span></h4>
+              <p>경영학과 26</p>
+            </div>
+
+            <div>
+              <h4>소율<span>(부회장)</span></h4>
+              <p>과학교육과 26</p>
+            </div>
+          </section>
+
+          <section class="org-dept-section" data-dept="운영부">
+            <h3>운영부</h3>
+            <p>동아리방 관리 및 회계, 리크루팅 모집 및 회원 관리</p>
+            <div>
+              <h4>다인<span>(부장)</span></h4>
+              <p>행정학과 25</p>
+            </div>
+            <div>
+              <h4>한슬<span>(부원)</span></h4>
+              <p>간호학과 26</p>
+            </div>
+          </section>
+
+          <section class="org-dept-section" data-dept="행사기획부">
+            <h3>행사기획부</h3>
+            <p>동아리 행사 기획 및 주관</p>
+            <div>
+              <h4>지민A<span>(부장)</span></h4>
+              <p>식품영양학과 25</p>
+            </div>
+            <div>
+              <h4>서연<span>(부원)</span></h4>
+              <p>전기전자공학부 25</p>
+            </div>
+            <div>
+              <h4>지민S<span>(부원)</span></h4>
+              <p>컴퓨터공학부 25</p>
+            </div>
+          </section>
+
+          <section class="org-dept-section" data-dept="홍보부">
+            <h3>홍보부</h3>
+            <p>홈페이지 운영 관리, SNS 관리</p>
+            <div>
+              <h4>예원J<span>(부장)</span></h4>
+              <p>경제정치사회융합학부 25</p>
+            </div>
+            <div>
+              <h4>유정<span>(부원)</span></h4>
+              <p>글로벌커뮤니케이션학부 26</p>
+            </div>
+          </section>
+          <br />
+        </div>
+      </article>
+
+      <!-- Membership Application -->
+      <article id="apply">
+        <div class="apply-card">
+          <h2>Membership Application</h2>
+          <!-- 멤버쉽 가입 신청서 -->
+          <form
+            id="application-form"
+            action="/submit"
+            method="post"
+            autocomplete="on"
+            name="membership-application-form"
+            target="_self"
+            novalidate
+          >
+            <div class="field">
+              <label for="fname">Name:</label>
+              <input type="text" id="fname" name="fname" maxlength="20" />
+            </div>
+
+            <div class="field">
+              <label for="fmail">Email:</label>
+              <input type="email" id="fmail" name="fmail" maxlength="30" />
+            </div>
+
+            <div class="field">
+              <label for="ftel">Tel:</label>
+              <input type="tel" id="ftel" name="ftel" maxlength="20" />
+            </div>
+
+            <div class="field">
+              <label for="fmajor">Major:</label>
+              <input type="text" list="major" id="fmajor" name="fmajor" />
+              <datalist id="major">
+                <option value="ELLT"></option>
+                <option value="컴퓨터공학부"></option>
+                <option value="정보통신공학과"></option>
+                <option value="반도체전자공학부"></option>
+                <option value="산업경영공학과"></option>
+              </datalist>
+            </div>
+
+            <div class="field">
+              <label for="fdate">면접 가능 일자:</label>
+              <input type="date" id="fdate" name="fdate" />
+            </div>
+
+            <div class="field">
+              <label for="ftime">면접 가능 시간:</label>
+              <input type="time" id="ftime" name="ftime" />
+            </div>
+
+            <div class="field field-full field-message">
+              <label for="fmessage">
+                자기소개 및 지원동기:
+                <span id="comment-char-count" class="char-counter">(0자)</span>
+              </label>
+              <textarea
+                id="fmessage"
+                name="fmessage"
+                placeholder="자기소개 및 지원동기를 써주세요."
+              ></textarea>
+            </div>
+
+            <div class="field field-full field-house">
+              <label for="fhouse1">1지망 기숙사:</label>
+              <select id="fhouse1" name="fhouse1">
+                <option value="Gryffindor">Gryffindor</option>
+                <option value="Slytherin">Slytherin</option>
+                <option value="Hufflepuff">Hufflepuff</option>
+                <option value="Ravenclaw">Ravenclaw</option>
+              </select>
+
+              <label for="fhouse2">2지망 기숙사:</label>
+              <select id="fhouse2" name="fhouse2">
+                <option value="Gryffindor">Gryffindor</option>
+                <option value="Slytherin">Slytherin</option>
+                <option value="Hufflepuff">Hufflepuff</option>
+                <option value="Ravenclaw">Ravenclaw</option>
+              </select>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" id="preview-btn">
+                Preview Application
+              </button>
+              <input type="submit" value="Submit Application" />
+              <input type="reset" value="Reset" />
+            </div>
+          </form>
+        </div>
+
+        <!-- 지원서 입력 검증 메시지 및 미리보기 -->
+        <div
+          id="form-feedback-box"
+          class="form-feedback"
+          style="display: none"
+        ></div>
+
+        <section
+          id="application-preview-section"
+          class="magic-panel preview-panel"
+          style="display: none"
+        >
+          <h3>🦉 Mischief 동아리 가입 지원서 미리보기</h3>
+          <div id="application-preview-content"></div>
+        </section>
+      </article>
+
+      <!-- FAQ -->
+      <article id="faq">
+        <div class="faq-header-row">
+          <h2>FAQ</h2>
+          <div class="faq-control-btns">
+            <button type="button" id="faq-open-all-btn" class="magic-btn">
+              전체 답변 펼치기
+            </button>
+            <button type="button" id="faq-close-all-btn" class="magic-btn">
+              전체 답변 접기
+            </button>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question-btn">
+              <span>Q. 해리포터를 잘 몰라도 지원이 가능한가요?</span>
+              <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer" style="display: none">
+              <p>
+                A. 네, 가능합니다! Mischief는 해리포터에 입문하려는 머글들도
+                환영합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question-btn">
+              <span>Q. 모집 기간이 어떻게 되나요?</span>
+              <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer" style="display: none">
+              <p>
+                A. 상시 모집입니다. 다만 학기 초반에 들어와야 다양한 활동 참여가
+                가능합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question-btn">
+              <span>Q. 합격자에게만 연락이 가나요?</span>
+              <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer" style="display: none">
+              <p>
+                A. 아닙니다, 합격자와 탈락자 분 모두에게 연락을 드립니다. 연락이
+                오지 않을 경우 문의 바랍니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="mischief-quote">
+        <blockquote>"Mischief managed!"</blockquote>
+      </div>
+    </main>
+
+    <!-- 하단 푸터 영역 -->
+    <footer>
+      <div class="footer-header">
+        <p>Author | Yewon, ELLT, HUFS.</p>
+      </div>
+
+      <div class="footer-contents">
+        <div class="footer-contents-text">
+          <p>
+            Club Room | 한국외국어대학교 학생회관 동아리방 (매주 금요일 18:00
+            정기모임) <br />
+            TEL | 010-1234-1234 <br />
+            <a href="mailto:y230n@gmail.com"> Email: y230n@gmail.com </a>
+          </p>
+
+          <p>
+            Copyright &copy; Mischief, Kim Yewon of ELLT, HUFS
+            <br />
+            All Rights Reserved.
+          </p>
+
+          <!-- 기숙사 이미지 링크 -->
+          <div class="footer-house-badges">
+            <span class="footer-badge-label">Hogwarts Houses:</span>
+            <a
+              href="https://www.harrypotter.com/house/gryffindor"
+              target="_blank"
+              title="Gryffindor 공식 페이지"
+            >
+              <img src="./assets/images/griffindor.jpg" alt="Gryffindor" />
+            </a>
+            <a
+              href="https://www.harrypotter.com/house/slytherin"
+              target="_blank"
+              title="Slytherin 공식 페이지"
+            >
+              <img src="./assets/images/slytherin.jpg" alt="Slytherin" />
+            </a>
+            <a
+              href="https://www.harrypotter.com/house/hufflepuff"
+              target="_blank"
+              title="Hufflepuff 공식 페이지"
+            >
+              <img src="./assets/images/hufflepuff.jpg" alt="Hufflepuff" />
+            </a>
+            <a
+              href="https://www.harrypotter.com/house/ravenclaw"
+              target="_blank"
+              title="Ravenclaw 공식 페이지"
+            >
+              <img src="./assets/images/ravenclaw.jpg" alt="Ravenclaw" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 관련 사이트 이미지 링크 -->
+      <div class="footer-imageLink">
+        <a
+          href="https://www.hufs.ac.kr/"
+          target="_blank"
+          class="footer-link-card"
+          title="한국외국어대학교 공식 홈페이지"
+        >
+          <img src="./assets/images/hufs.jpg" alt="HUFS 본교" />
+          <span>HUFS 본교</span>
+        </a>
+
+        <a
+          href="https://www.harrypotter.com/"
+          target="_blank"
+          class="footer-link-card"
+          title="Harry Potter Official Website"
+        >
+          <img
+            src="./assets/images/Hogwarts_Mark.png"
+            alt="Harry Potter Official"
+          />
+          <span>HP Official</span>
+        </a>
+
+        <a
+          href="https://www.coupangplay.com/content/9b26a526-443f-4376-a85f-52037f8e7ffc"
+          target="_blank"
+          class="footer-link-card"
+          title="해리포터 영화 공식 스트리밍"
+        >
+          <img
+            src="./assets/images/coupang_play.jpg"
+            alt="Watch Harry Potter"
+          />
+          <span>Watch Movie</span>
+        </a>
+      </div>
+
+      <div class="footer-contents-sitemap">
+        <h4>Sitemap</h4>
+
+        <div>
+          <div class="footer-contents-sitemap-texts">
+            <a href="#about">About our Club</a>
+            <a href="#activities">Activities &amp; Events</a>
+            <a href="#benefits">Member Benefits</a>
+            <a href="#exchange">Intercollegiate Club Exchange</a>
+            <a href="#organization">Organization</a>
+            <a href="#rules">Rules &amp; Fun Facts</a>
+            <a href="#apply">Membership Application</a>
+            <a href="#faq">FAQ</a>
+          </div>
+
+          <div class="footer-contents-sitemap-top">
+            <a href="#container">Back to Top</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
